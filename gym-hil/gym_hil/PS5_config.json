@@ -1,0 +1,55 @@
+{
+  "default": {
+    "axes": {
+      "left_x": 0,
+      "left_y": 1,
+      "right_x": 2,
+      "right_y": 3
+    },
+    "buttons": {
+      "a": 0,
+      "b": 1,
+      "x": 3,
+      "y": 2,
+      "lb": 4,
+      "rb": 5,
+      "lt": 7,
+      "rt": 6
+    },
+    "value": {
+      "rx_neg": [-1,0],
+      "ry_neg": [0,1],
+      "rz_neg": [1,0]
+    },
+    "axis_inversion": {
+      "left_x": false,
+      "left_y": true,
+      "right_x": false,
+      "right_y": true
+    }
+  },
+  "Logitech Gamepad F310": {
+    "axes": {
+      "left_x": 0,
+      "left_y": 1,
+      "right_x": 2,
+      "right_y": 3
+    },
+    "buttons": {
+      "a": 0,
+      "b": 1,
+      "x": 2,
+      "y": 3,
+      "lb": 4,
+      "rb": 5,
+      "lt": 6,
+      "rt": 7
+    },
+    "axis_inversion": {
+      "left_x": false,
+      "left_y": true,
+      "right_x": false,
+      "right_y": true
+    }
+  }
+}
