@@ -241,6 +241,18 @@ class FrankaGymEnv(MujocoGymEnv):
         """Reset the robot to home position."""
         self._data.qpos[self._panda_dof_ids] = self._home_position
         self._data.ctrl[self._panda_ctrl_ids] = 0.0
+        # Reset gripper: open unless fix_gripper, then follow close_gripper
+        if self.fix_gripper:
+            ng = 1.0 if self.close_gripper else 0.0
+        else:
+            ng = 0.0
+        self._data.ctrl[self._gripper_ctrl_id] = ng * MAX_GRIPPER_COMMAND
+        # Sync driver joints with commanded grasp (joint range [0, 0.8])
+        finger_q = 0.8 * ng
+        self._data.joint("right_driver_joint").qpos[0] = finger_q
+        self._data.joint("left_driver_joint").qpos[0] = finger_q
+
+
         mujoco.mj_forward(self._model, self._data)
 
         # Reset mocap body to home position

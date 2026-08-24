@@ -74,8 +74,13 @@ class InputController:
         pass
 
     def reset(self):
-        """Reset the controller."""
-        pass
+        """Reset the controller (gripper toggle and episode flags)."""
+        self.open_gripper_command = False
+        self.close_gripper_command = False
+        self._ctrl_r_pressed = False
+        self.episode_end_status = None
+        self.intervention_flag = False
+        self.disturbance_flag = False
 
     def get_deltas(self):
         """Get the current movement deltas (dx, dy, dz) in meters."""
@@ -272,6 +277,7 @@ class KeyboardController(InputController):
 
     def reset(self):
         """Reset the controller."""
+        super().reset()
         for key in self.key_states:
             self.key_states[key] = False
 

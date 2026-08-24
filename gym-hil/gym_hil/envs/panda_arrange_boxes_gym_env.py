@@ -236,6 +236,8 @@ class PandaArrangeBoxesGymEnv(FrankaGymEnv):
             rew = self._compute_reward()
         exceeded_bounds = self._exceed_bounds()
         success = self._is_success(obs)
+        if exceeded_bounds:
+            rew -= 1.0
 
         end_time = time.time()
         sleep_time = max(0, 1/self.hz - (end_time - start_time))

@@ -207,6 +207,8 @@ class PandaPickCubeGymEnv(FrankaGymEnv):
         sleep_time = max(0, 1/self.hz - (end_time - start_time))
         # time.sleep(sleep_time)
         exceeded_bounds = self._exceed_bounds()
+        if exceeded_bounds:
+            rew -= 1.0
         terminated = bool(success or exceeded_bounds)
         info = {"violation": exceeded_bounds}
         info["succeed"] = success and not exceeded_bounds

@@ -343,6 +343,8 @@ class PandaOpenSlideCabinetGymEnv(FrankaGymEnv):
         sleep_time = max(0, 1/self.hz - (end_time - start_time))
         # time.sleep(sleep_time)
         is_flyaway, _ = self.check_collision_flyaway()
+        if is_flyaway:
+            rew -= 1.0
         # terminated = bool(success)
         terminated = bool(success or is_flyaway)
         info = {"violation": is_flyaway}

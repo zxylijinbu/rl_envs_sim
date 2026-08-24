@@ -8,6 +8,7 @@ from gymnasium.spaces import Box, Dict
 import pybullet as p
 import pybullet_data
 import cv2
+from dynamics.utils import set_seed
 
 from sim.sim_env.robot_env import FlexRobotHelper
 pyflex.loadURDF = FlexRobotHelper.loadURDF
@@ -78,11 +79,12 @@ def create_config(obj='rope', headless=True, screen_size=512, camera_view=1):
     return config
 
 class FlexEnv(gym.Env):
-    def __init__(self, headless: bool = True, image_obs: bool = False, gripper_penalty: float = -0.05, reward_type: str = "dense", image_resize: dict = {"front": [128, 128, 3]}, action_noise_duration: int = 0, time_penalty: float = 0.0) -> None:
+    def __init__(self, headless: bool = True, image_obs: bool = False, gripper_penalty: float = -0.05, reward_type: str = "dense", image_resize: dict = {"front": [128, 128, 3]}, action_noise_duration: int = 0, time_penalty: float = 0.0, seed: int = 1000) -> None:
         super().__init__()
 
         config = create_config(headless=headless)
         # ============== new version ==================
+        set_seed(seed)
         self.image_obs = image_obs
         self.reward_type = reward_type
         self.step_size = config['step_size']
@@ -716,6 +718,8 @@ class FlexEnv(gym.Env):
         success = self._success(self.particle_pos)
         self.time_step += 1
         info = {'is_intervention': False, 'violation': violation_return}
+        if violation_return:
+            reward -= 1.0
         info["succeed"] = success and not violation_return
         terminated = bool(success) or bool(violation_return)
         truncated = False

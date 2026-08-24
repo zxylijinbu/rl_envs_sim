@@ -249,6 +249,7 @@ def make_env_flex(
             "reward_type",
             "image_resize",
             "action_noise_duration",
+            "seed",
         }
         flex_kwargs = {k: v for k, v in kwargs.items() if k in flex_allowed_kwargs}
         env = FlexEnv(**flex_kwargs)
